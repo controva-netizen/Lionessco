@@ -5,11 +5,11 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
-        header: ['"Playfair Display"', 'Georgia', 'serif'],
-        body: ['"Avenir LT Std"', 'Avenir', '"Avenir Next"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
-        sans: ['"Avenir LT Std"', 'Avenir', '"Avenir Next"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        display: ['"Playfair Display"'],
+        header: ['"Playfair Display"'],
+        body: ['"Avenir LT Std"', '"Playfair Display"'],
+        sans: ['"Avenir LT Std"', '"Playfair Display"'],
+        serif: ['"Playfair Display"'],
       },
       colors: {
         dusty: {

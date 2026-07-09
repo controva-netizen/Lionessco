@@ -63,7 +63,7 @@ export default function Navigation() {
         >
           <Link to="/" className="flex items-center gap-3 shrink-0">
             <img
-              src="/assets/logo-icon-coral.png"
+              src="/logo.png"
               alt="The Lioness Co"
               style={{ height: '44px', width: 'auto', objectFit: 'contain' }}
             />
@@ -152,7 +152,7 @@ export default function Navigation() {
           <div className="flex items-center justify-between px-5 h-[80px]">
             <Link to="/" onClick={() => setMobileOpen(false)}>
               <img
-                src="/assets/logo-icon-coral.png"
+                src="/logo.png"
                 alt="The Lioness Co"
                 style={{ height: '44px', width: 'auto', objectFit: 'contain' }}
               />

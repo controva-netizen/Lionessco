@@ -72,7 +72,7 @@ export default function Home() {
       {/* HERO */}
       <section className="relative min-h-screen flex items-center overflow-hidden" style={{ backgroundColor: '#d9927a' }}>
         <div className="absolute top-0 right-0 w-1/2 h-full hidden lg:block">
-          <img src="/assets/emma-hero.jpg" alt="Emma Gronow" className="w-full h-full object-cover hero-img" style={{ filter: 'brightness(0.92)' }} />
+          <img src="/assets/hero-emma.jpg" alt="Emma Gronow" className="w-full h-full object-cover hero-img" style={{ filter: 'brightness(0.92)' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #d9927a 0%, transparent 45%)' }} />
         </div>
 
@@ -92,7 +92,7 @@ export default function Home() {
         </div>
 
         <div className="lg:hidden absolute bottom-0 right-0 w-[45%] opacity-20">
-          <img src="/assets/emma-hero.jpg" alt="" className="w-full h-auto object-cover" />
+          <img src="/assets/hero-emma.jpg" alt="" className="w-full h-auto object-cover" />
         </div>
       </section>
 

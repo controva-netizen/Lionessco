@@ -49,7 +49,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-14">
           <div className="sm:col-span-2 lg:col-span-2">
             <img
-              src="/assets/logo-icon-coral.png"
+              src="/logo.png"
               alt="The Lioness Co"
               style={{ height: '56px', width: 'auto', objectFit: 'contain', marginBottom: '20px' }}
             />
