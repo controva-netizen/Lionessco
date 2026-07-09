@@ -48,11 +48,13 @@ export default function Footer() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-14">
           <div className="sm:col-span-2 lg:col-span-2">
-            <img
-              src="/assets/logo-icon-coral.png"
-              alt="The Lioness Co"
-              className="h-12 w-auto object-contain mb-5"
-            />
+            <div className="overflow-hidden shrink-0" style={{ height: '52px', width: '42px' }}>
+              <img
+                src="/assets/logo-primary.png"
+                alt="The Lioness Co"
+                style={{ height: '130px', width: 'auto', marginTop: '-6px', objectFit: 'contain' }}
+              />
+            </div>
             <p className="font-body text-[14px] mb-6 max-w-[280px]" style={{ color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}>
               Boutique revenue growth consultancy helping ambitious businesses build
               commercial confidence and sustainable revenue.

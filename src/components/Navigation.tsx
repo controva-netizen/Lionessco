@@ -62,11 +62,13 @@ export default function Navigation() {
           }}
         >
           <Link to="/" className="flex items-center gap-3 shrink-0">
-            <img
-              src="/assets/logo-icon-coral.png"
-              alt="The Lioness Co"
-              className="h-8 lg:h-9 w-auto object-contain"
-            />
+            <div className="overflow-hidden shrink-0" style={{ height: '36px', width: '28px' }}>
+              <img
+                src="/assets/logo-primary.png"
+                alt="The Lioness Co"
+                style={{ height: '90px', width: 'auto', marginTop: '-4px', objectFit: 'contain' }}
+              />
+            </div>
           </Link>
 
           <div className="hidden lg:flex items-center gap-6">
@@ -151,7 +153,13 @@ export default function Navigation() {
         >
           <div className="flex items-center justify-between px-5 h-[80px]">
             <Link to="/" onClick={() => setMobileOpen(false)}>
-              <img src="/assets/logo-icon-coral.png" alt="The Lioness Co" className="h-9 w-auto object-contain" />
+              <div className="overflow-hidden" style={{ height: '40px', width: '32px' }}>
+                <img
+                  src="/assets/logo-primary.png"
+                  alt="The Lioness Co"
+                  style={{ height: '100px', width: 'auto', marginTop: '-4px', objectFit: 'contain' }}
+                />
+              </div>
             </Link>
             <button onClick={() => setMobileOpen(false)} aria-label="Close menu">
               <X size={20} color={theme === 'dark' ? '#fff' : '#4a4a4a'} />
