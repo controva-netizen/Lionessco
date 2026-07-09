@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Avenir LT Std';
+  src: url('/fonts/AvenirLTStd-35Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --dusty-coral: #d9927a;
@@ -45,7 +53,7 @@
   }
 
   body {
-    font-family: 'Avenir', 'Avenir Next', 'Helvetica Neue', Arial, -apple-system, sans-serif;
+    font-family: 'Avenir LT Std', 'Avenir', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
     font-weight: 300;
     color: var(--text-primary);
     background-color: var(--bg-primary);
@@ -57,9 +65,14 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-weight: 400;
     line-height: 1.15;
+  }
+
+  p, span, a, li, button, input, textarea, label, div {
+    font-family: 'Avenir LT Std', 'Avenir', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 300;
   }
 
   ::selection {
@@ -70,17 +83,23 @@
 
 @layer components {
   .font-script {
-    font-family: 'Great Vibes', cursive;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
   }
 
   .font-header {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-weight: 400;
   }
 
   .font-body {
-    font-family: 'Avenir', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Avenir LT Std', 'Avenir', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
     font-weight: 300;
+  }
+
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 400;
   }
 
   /* Theme-aware colors */
