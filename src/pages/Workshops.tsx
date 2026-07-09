@@ -30,37 +30,37 @@ export default function Workshops() {
   return (
     <div className="pt-[100px]">
       {/* HERO */}
-      <section className="relative py-20 lg:py-28 px-5 lg:px-10 overflow-hidden" style={{ backgroundColor: '#d9927a' }}>
-        <div className="absolute top-0 right-0 w-1/3 h-full hidden lg:block">
-          <img src="/assets/emma-speaking.jpg" alt="" className="w-full h-full object-cover opacity-30" />
+      <section className="relative py-20 sm:py-24 lg:py-28 px-4 sm:px-5 lg:px-10 overflow-hidden" style={{ backgroundColor: '#d9927a' }}>
+        <div className="absolute top-0 right-0 w-full sm:w-1/3 h-full">
+          <img src="/assets/emma-speaking.jpg" alt="" className="w-full h-full object-cover opacity-15 sm:opacity-30" />
         </div>
         <div className="max-w-[1280px] mx-auto text-center relative z-10">
-          <p className="font-script text-[32px] lg:text-[42px] text-white/80">Workshops</p>
-          <h1 className="font-header text-white mt-2" style={{ fontSize: 'clamp(36px, 5vw, 64px)', lineHeight: 1.1 }}>Training That Delivers Results</h1>
+          <p className="font-script text-[28px] sm:text-[32px] lg:text-[42px] text-white/80">Workshops</p>
+          <h1 className="font-header text-white mt-2 text-hero-page">Training That Delivers Results</h1>
         </div>
       </section>
 
       {/* WORKSHOP CARDS */}
-      <section className="py-16 lg:py-24 px-5 lg:px-10 bg-theme-card transition-colors duration-400" ref={addRef}>
+      <section className="py-12 sm:py-16 lg:py-24 px-4 sm:px-5 lg:px-10 bg-theme-card transition-colors duration-400" ref={addRef}>
         <div className="max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
             {WORKSHOPS.map((w, i) => (
-              <div key={w.title} className="reveal p-8 lg:p-10 h-full bg-theme-cream transition-colors duration-400" style={{ borderRadius: 24, border: '1px solid var(--border-card)', borderTop: '3px solid #d9927a', boxShadow: 'var(--shadow-card)' }}>
-                <h3 className="font-header text-[24px] mb-4 text-theme-heading transition-colors duration-400">{w.title}</h3>
-                <div className="flex flex-wrap gap-4 mb-5">
-                  <span className="font-body text-[12px] flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}><Clock size={14} /> {w.duration}</span>
-                  <span className="font-body text-[12px] flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}><Users size={14} /> {w.audience}</span>
+              <div key={w.title} className="reveal p-6 sm:p-8 lg:p-10 h-full bg-theme-cream transition-colors duration-400" style={{ borderRadius: 24, border: '1px solid var(--border-card)', borderTop: '3px solid #d9927a', boxShadow: 'var(--shadow-card)' }}>
+                <h3 className="font-header text-[21px] sm:text-[24px] mb-4 text-theme-heading transition-colors duration-400">{w.title}</h3>
+                <div className="flex flex-wrap gap-3 sm:gap-4 mb-5">
+                  <span className="font-body text-[11px] sm:text-[12px] flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}><Clock size={14} /> {w.duration}</span>
+                  <span className="font-body text-[11px] sm:text-[12px] flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}><Users size={14} /> {w.audience}</span>
                 </div>
-                <p className="font-body text-[14px] mb-6 transition-colors duration-400" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>{w.desc}</p>
+                <p className="font-body text-[13px] sm:text-[14px] mb-6 transition-colors duration-400" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>{w.desc}</p>
                 <div className="space-y-2 mb-8">
                   {w.outcomes.map((o) => (
                     <div key={o} className="flex items-start gap-2.5">
                       <CheckCircle size={15} className="mt-0.5 flex-shrink-0" style={{ color: '#d9927a' }} />
-                      <p className="font-body text-[13px]" style={{ color: 'var(--text-primary)', opacity: 0.7 }}>{o}</p>
+                      <p className="font-body text-[12px] sm:text-[13px]" style={{ color: 'var(--text-primary)', opacity: 0.7 }}>{o}</p>
                     </div>
                   ))}
                 </div>
-                <Link to="/contact" className="btn-girly inline-flex items-center gap-2">Enquire Now <ArrowRight size={12} /></Link>
+                <Link to="/contact" className="btn-girly inline-flex items-center justify-center gap-2 btn-mobile-full">Enquire Now <ArrowRight size={12} /></Link>
               </div>
             ))}
           </div>
@@ -71,13 +71,13 @@ export default function Workshops() {
       <section className="py-0 overflow-hidden bg-theme-cream transition-colors duration-400" ref={addRef}>
         <div className="max-w-[1280px] mx-auto">
           <div className="flex flex-col lg:flex-row-reverse items-stretch">
-            <div className="w-full lg:w-2/5 relative">
-              <img src="/assets/emma-workshop.jpg" alt="Workshop presentation" className="reveal w-full h-[350px] lg:h-[500px] object-cover img-feminine" />
+            <div className="w-full lg:w-2/5 relative px-4 sm:px-5 lg:px-0">
+              <img src="/assets/emma-workshop.jpg" alt="Workshop presentation" className="reveal w-full h-[280px] sm:h-[350px] lg:h-[500px] object-cover img-feminine" />
             </div>
-            <div className="w-full lg:w-3/5 flex items-center px-5 lg:px-16 py-12 lg:py-20">
+            <div className="w-full lg:w-3/5 flex items-center px-4 sm:px-5 lg:px-16 py-10 sm:py-12 lg:py-20">
               <div>
-                <p className="reveal font-script text-[28px] lg:text-[34px]" style={{ color: '#d9927a' }}>The Experience</p>
-                <h2 className="reveal font-header mt-2 mb-6 text-theme-heading transition-colors duration-400" style={{ fontSize: 'clamp(24px, 3vw, 38px)', lineHeight: 1.2 }}>
+                <p className="reveal font-script text-[26px] sm:text-section-subtitle" style={{ color: '#d9927a' }}>The Experience</p>
+                <h2 className="reveal font-header mt-2 mb-5 sm:mb-6 text-theme-heading transition-colors duration-400" style={{ fontSize: 'clamp(22px, 4vw, 38px)', lineHeight: 1.2 }}>
                   Interactive, Engaging, Immediately Actionable
                 </h2>
                 <div className="reveal divider-gold mb-6" />
@@ -100,16 +100,16 @@ export default function Workshops() {
       {/* WHY OUR WORKSHOPS */}
       <section className="section-p bg-theme-dark transition-colors duration-400" ref={addRef}>
         <div className="max-w-[1280px] mx-auto">
-          <div className="text-center mb-14">
-            <p className="reveal font-script text-[28px] lg:text-[36px]" style={{ color: '#d9927a' }}>Our Approach</p>
-            <h2 className="reveal font-header text-white mt-2" style={{ fontSize: 'clamp(30px, 4vw, 48px)' }}>Why Our Workshops Get Results</h2>
+          <div className="text-center mb-12 sm:mb-14">
+            <p className="reveal font-script text-section-subtitle" style={{ color: '#d9927a' }}>Our Approach</p>
+            <h2 className="reveal font-header text-white mt-2 text-section-title">Why Our Workshops Get Results</h2>
             <div className="reveal divider-gold mx-auto mt-5" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {[{ title: 'Interactive Learning', desc: 'No death by PowerPoint. Every session includes hands-on exercises, role-play, and real-world application.' }, { title: 'Industry Relevant', desc: 'Content tailored to your specific industry, market, and customer type.' }, { title: 'Actionable Frameworks', desc: 'Leave with practical tools, templates, and frameworks you can use the very next day.' }, { title: 'Follow-Up Support', desc: 'Post-session resources and optional coaching support to ensure implementation.' }, { title: 'Proven Methods', desc: 'Techniques refined over 18+ years of commercial leadership.' }, { title: 'Small Group Format', desc: 'Intimate group sizes ensure everyone gets personalised attention.' }].map((item) => (
-              <div key={item.title} className="reveal p-8" style={{ backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 24 }}>
-                <h4 className="font-header text-[18px] text-white mb-2">{item.title}</h4>
-                <p className="font-body text-[13px]" style={{ color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}>{item.desc}</p>
+              <div key={item.title} className="reveal p-6 sm:p-8" style={{ backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 24 }}>
+                <h4 className="font-header text-[17px] sm:text-[18px] text-white mb-2">{item.title}</h4>
+                <p className="font-body text-[12px] sm:text-[13px]" style={{ color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -117,11 +117,11 @@ export default function Workshops() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 lg:py-36 px-5 lg:px-10" style={{ backgroundColor: '#d9927a' }} ref={addRef}>
+      <section className="py-20 sm:py-24 lg:py-36 px-4 sm:px-5 lg:px-10" style={{ backgroundColor: '#d9927a' }} ref={addRef}>
         <div className="max-w-[700px] mx-auto text-center">
-          <div className="reveal divider-gold mx-auto mb-8" />
-          <h2 className="reveal font-header text-white mb-6" style={{ fontSize: 'clamp(28px, 4vw, 46px)' }}>Ready to Upskill Your Team?</h2>
-          <Link to="/contact" className="reveal btn-girly-dark inline-block">Enquire About Workshops</Link>
+          <div className="reveal divider-gold mx-auto mb-6 sm:mb-8" />
+          <h2 className="reveal font-header text-white mb-5 sm:mb-6" style={{ fontSize: 'clamp(26px, 6vw, 46px)' }}>Ready to Upskill Your Team?</h2>
+          <Link to="/contact" className="reveal btn-girly-dark inline-block btn-mobile-full">Enquire About Workshops</Link>
         </div>
       </section>
     </div>

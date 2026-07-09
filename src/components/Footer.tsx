@@ -34,10 +34,10 @@ export default function Footer() {
   const { theme } = useTheme();
 
   return (
-    <footer className="px-5 pb-5 pt-10">
+    <footer className="px-3 sm:px-5 pb-3 sm:pb-5 pt-8 sm:pt-10">
       {/* Rounded floating footer container */}
       <div
-        className="max-w-[1280px] mx-auto pt-14 pb-8 px-8 lg:px-12"
+        className="max-w-[1280px] mx-auto pt-10 sm:pt-14 pb-8 px-5 sm:px-8 lg:px-12"
         style={{
           backgroundColor: theme === 'dark' ? '#15151c' : '#2d2d2d',
           borderRadius: 32,
@@ -46,14 +46,14 @@ export default function Footer() {
             : '0 4px 30px rgba(0,0,0,0.1)',
         }}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-8 mb-10 sm:mb-14">
           <div className="sm:col-span-2 lg:col-span-2">
             <img
               src="/logo.png"
               alt="The Lioness Co"
               style={{ height: '56px', width: 'auto', objectFit: 'contain', marginBottom: '20px' }}
             />
-            <p className="font-body text-[14px] mb-6 max-w-[280px]" style={{ color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}>
+            <p className="font-body text-[13px] sm:text-[14px] mb-6 max-w-[280px]" style={{ color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}>
               Boutique revenue growth consultancy helping ambitious businesses build
               commercial confidence and sustainable revenue.
             </p>

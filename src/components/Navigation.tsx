@@ -37,9 +37,9 @@ export default function Navigation() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center px-5 pt-4 lg:pt-5">
+      <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-5 pt-3 sm:pt-4 lg:pt-5">
         <div
-          className="flex items-center justify-between w-full max-w-[1160px] h-[60px] lg:h-[64px] px-5 lg:px-7 transition-all duration-500"
+          className="flex items-center justify-between w-full max-w-[1160px] h-[56px] sm:h-[60px] lg:h-[64px] px-4 sm:px-5 lg:px-7 transition-all duration-500"
           style={{
             backgroundColor: showPill
               ? theme === 'dark'
@@ -61,11 +61,11 @@ export default function Navigation() {
               : '1px solid transparent',
           }}
         >
-          <Link to="/" className="flex items-center gap-3 shrink-0">
+          <Link to="/" className="flex items-center gap-3 shrink-0 min-w-0">
             <img
               src="/logo.png"
               alt="The Lioness Co"
-              style={{ height: '44px', width: 'auto', objectFit: 'contain' }}
+              className="h-9 sm:h-11 w-auto object-contain"
             />
           </Link>
 
@@ -116,10 +116,10 @@ export default function Navigation() {
             </Link>
           </div>
 
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
             <button
               onClick={toggleTheme}
-              className="w-8 h-8 flex items-center justify-center"
+              className="w-9 h-9 flex items-center justify-center"
               style={{
                 borderRadius: 9999,
                 backgroundColor: showPill
@@ -136,8 +136,8 @@ export default function Navigation() {
                 <Sun size={14} color="#fff" />
               )}
             </button>
-            <button className="p-1.5" onClick={() => setMobileOpen(true)} aria-label="Open menu">
-              <Menu size={20} color={showPill ? (theme === 'dark' ? '#fff' : '#4a4a4a') : '#fff'} />
+            <button className="p-2" onClick={() => setMobileOpen(true)} aria-label="Open menu">
+              <Menu size={22} color={showPill ? (theme === 'dark' ? '#fff' : '#4a4a4a') : '#fff'} />
             </button>
           </div>
         </div>
@@ -149,24 +149,24 @@ export default function Navigation() {
           className="fixed inset-0 z-[60] flex flex-col"
           style={{ backgroundColor: theme === 'dark' ? '#1a1a24' : '#faf6f3' }}
         >
-          <div className="flex items-center justify-between px-5 h-[80px]">
+          <div className="flex items-center justify-between px-4 sm:px-5 h-[72px] sm:h-[80px]">
             <Link to="/" onClick={() => setMobileOpen(false)}>
               <img
                 src="/logo.png"
                 alt="The Lioness Co"
-                style={{ height: '44px', width: 'auto', objectFit: 'contain' }}
+                className="h-9 sm:h-11 w-auto object-contain"
               />
             </Link>
-            <button onClick={() => setMobileOpen(false)} aria-label="Close menu">
-              <X size={20} color={theme === 'dark' ? '#fff' : '#4a4a4a'} />
+            <button onClick={() => setMobileOpen(false)} aria-label="Close menu" className="p-2">
+              <X size={24} color={theme === 'dark' ? '#fff' : '#4a4a4a'} />
             </button>
           </div>
-          <div className="flex flex-col items-center justify-center flex-1 gap-7">
+          <div className="flex flex-col items-center justify-center flex-1 gap-6 sm:gap-7 px-4 pb-8 overflow-y-auto">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
-                className="font-display text-[26px]"
+                className="font-display text-[22px] sm:text-[26px] text-center"
                 style={{ color: theme === 'dark' ? '#fff' : '#4a4a4a' }}
                 onClick={() => setMobileOpen(false)}
               >
@@ -175,7 +175,7 @@ export default function Navigation() {
             ))}
             <Link
               to="/contact"
-              className="btn-solid mt-4"
+              className="btn-solid mt-4 btn-mobile-full"
               onClick={() => setMobileOpen(false)}
             >
               Book a Call
