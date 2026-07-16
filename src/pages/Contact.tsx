@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { Mail, Clock, Camera, ArrowRight, MapPin, Heart } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Mail, Clock, Camera, ArrowRight, MapPin, Heart, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -16,6 +16,51 @@ const FAQS = [
 
 export default function Contact() {
   const sectionsRef = useRef<(HTMLElement | null)[]>([]);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    business: '',
+    website: '',
+    role: '',
+    about: '',
+    success: '',
+    goals: '',
+    help: '',
+    gain: ''
+  });
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus('loading');
+    setErrorMessage('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setStatus('success');
+        setFormData({ name: '', email: '', business: '', website: '', role: '', about: '', success: '', goals: '', help: '', gain: '' });
+      } else {
+        setStatus('error');
+        setErrorMessage(data.error || 'Something went wrong.');
+      }
+    } catch (err) {
+      setStatus('error');
+      setErrorMessage('Failed to send message. Please try again later.');
+    }
+  };
   useEffect(() => {
     const ctx = gsap.context(() => {
       sectionsRef.current.forEach((section) => {
@@ -90,43 +135,74 @@ export default function Contact() {
 
             {/* RIGHT - FORM */}
             <div className="w-full lg:w-3/5">
-              <h2 className="reveal font-header text-[22px] sm:text-[26px] mb-6 sm:mb-8 text-theme-heading transition-colors duration-400">Send Us a Message</h2>
-              <form className="space-y-4 sm:space-y-5" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-4 sm:space-y-5" onSubmit={handleSubmit}>
+                {status === 'success' && (
+                  <div className="p-4 bg-green-50 text-green-800 rounded-2xl border border-green-200 flex items-center gap-3">
+                    <CheckCircle className="text-green-600 flex-shrink-0" size={20} />
+                    <p className="font-body text-[14px]">Thank you! Your pre-consultation form has been submitted successfully.</p>
+                  </div>
+                )}
+                {status === 'error' && (
+                  <div className="p-4 bg-red-50 text-red-800 rounded-2xl border border-red-200 flex items-center gap-3">
+                    <AlertCircle className="text-red-600 flex-shrink-0" size={20} />
+                    <p className="font-body text-[14px]">{errorMessage}</p>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>First Name</label>
-                    <input type="text" className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all" style={{ borderRadius: 9999, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="Your first name" />
+                    <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>What is your name? *</label>
+                    <input type="text" name="name" value={formData.name} onChange={handleChange} required disabled={status === 'loading'} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all disabled:opacity-50" style={{ borderRadius: 9999, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="Your name" />
                   </div>
                   <div>
-                    <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>Last Name</label>
-                    <input type="text" className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all" style={{ borderRadius: 9999, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="Your last name" />
+                    <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>What is your email? *</label>
+                    <input type="email" name="email" value={formData.email} onChange={handleChange} required disabled={status === 'loading'} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all disabled:opacity-50" style={{ borderRadius: 9999, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="your@email.com" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>What is your business/company? *</label>
+                    <input type="text" name="business" value={formData.business} onChange={handleChange} required disabled={status === 'loading'} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all disabled:opacity-50" style={{ borderRadius: 9999, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="Business name" />
+                  </div>
+                  <div>
+                    <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>Website (if possible)</label>
+                    <input type="text" name="website" value={formData.website} onChange={handleChange} disabled={status === 'loading'} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all disabled:opacity-50" style={{ borderRadius: 9999, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="https://" />
                   </div>
                 </div>
                 <div>
-                  <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>Email</label>
-                  <input type="email" className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all" style={{ borderRadius: 9999, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="your@email.com" />
-                </div>
-                <div>
-                  <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>Business Name</label>
-                  <input type="text" className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all" style={{ borderRadius: 9999, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="Your business name" />
-                </div>
-                <div>
-                  <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>I&apos;m Interested In</label>
-                  <select className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all" style={{ borderRadius: 9999, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }}>
-                    <option value="">Select an option</option>
-                    <option value="coaching">1:1 Sales Coaching</option>
-                    <option value="team-coaching">Team Coaching</option>
-                    <option value="workshops">Workshops & Training</option>
-                    <option value="strategy">Commercial Strategy</option>
-                    <option value="bd">Business Development</option>
-                    <option value="other">Something Else</option>
+                  <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>Please describe your role? *</label>
+                  <select name="role" value={formData.role} onChange={handleChange} required disabled={status === 'loading'} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all disabled:opacity-50" style={{ borderRadius: 9999, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }}>
+                    <option value="">Select your role</option>
+                    <option value="Founder/Owner">Founder/Owner</option>
+                    <option value="Sole Trader">Sole Trader</option>
+                    <option value="Team Leader">Team Leader</option>
+                    <option value="Sales Person">Sales Person</option>
+                    <option value="Small Business Owner">Small Business Owner</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
                 <div>
-                  <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>Message</label>
-                  <textarea rows={5} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="Tell us about your goals and challenges..." />
+                  <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>Tell me about your business/company? *</label>
+                  <textarea name="about" value={formData.about} onChange={handleChange} required disabled={status === 'loading'} rows={3} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="What do you do, who do you serve, etc." />
                 </div>
-                <button type="submit" className="btn-solid btn-mobile-full">Send Message</button>
+                <div>
+                  <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>How do you define success?</label>
+                  <textarea name="success" value={formData.success} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="" />
+                </div>
+                <div>
+                  <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>What are your goals?</label>
+                  <textarea name="goals" value={formData.goals} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="" />
+                </div>
+                <div>
+                  <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>Where can I be of most help?</label>
+                  <textarea name="help" value={formData.help} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="" />
+                </div>
+                <div>
+                  <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>What do you hope to gain from my expertise?</label>
+                  <textarea name="gain" value={formData.gain} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="" />
+                </div>
+                <button type="submit" disabled={status === 'loading'} className="btn-solid btn-mobile-full mt-4 flex items-center justify-center gap-2">
+                  {status === 'loading' ? <><Loader2 size={18} className="animate-spin" /> Sending...</> : 'Send Pre-Consultation Form'}
+                </button>
               </form>
             </div>
           </div>
