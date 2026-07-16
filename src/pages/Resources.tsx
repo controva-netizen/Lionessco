@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { Download, FileText, Lock, ArrowRight, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -56,19 +57,19 @@ export default function Resources() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {FREE_RESOURCES.map((r, i) => (
-              <div key={r.title} className="reveal p-5 sm:p-7 flex items-start gap-4 sm:gap-5 bg-theme-cream transition-all hover:-translate-y-0.5 transition-colors duration-400" style={{ borderRadius: 24, border: '1px solid var(--border-card)' }}>
+              <Link to="/contact" key={r.title} className="reveal p-5 sm:p-7 flex items-start gap-4 sm:gap-5 bg-theme-cream transition-all hover:-translate-y-0.5 hover:shadow-lg transition-colors duration-400 cursor-pointer" style={{ borderRadius: 24, border: '1px solid var(--border-card)' }}>
                 <div className="w-10 h-10 sm:w-11 sm:h-11 flex-shrink-0 flex items-center justify-center" style={{ backgroundColor: 'rgba(217,146,122,0.1)', borderRadius: 14 }}>
                   <Download size={17} className="sm:w-[18px] sm:h-[18px]" style={{ color: '#d9927a' }} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
                     <span className="font-body text-[9px] sm:text-[10px] font-semibold uppercase tracking-[1.5px] px-2 py-0.5" style={{ backgroundColor: 'rgba(217,146,122,0.1)', color: '#d9927a', borderRadius: 9999 }}>{r.type}</span>
-                    <span className="font-body text-[9px] sm:text-[10px] font-medium uppercase tracking-[1px]" style={{ color: '#c8a46a' }}>Free</span>
+                    <span className="font-body text-[9px] sm:text-[10px] font-medium uppercase tracking-[1px]" style={{ color: '#c8a46a' }}>Contact to Download</span>
                   </div>
                   <h3 className="font-header text-[16px] sm:text-[18px] mb-1 text-theme-heading transition-colors duration-400">{r.title}</h3>
                   <p className="font-body text-[12px] sm:text-[13px] transition-colors duration-400" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>{r.desc}</p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -124,7 +125,7 @@ export default function Resources() {
                 <span className="font-body text-[9px] sm:text-[10px] font-semibold uppercase tracking-[1.5px] mb-2" style={{ color: 'var(--text-muted)', opacity: 0.7 }}>{r.type}</span>
                 <h3 className="font-header text-[18px] sm:text-[20px] mb-3 text-theme-heading transition-colors duration-400">{r.title}</h3>
                 <p className="font-body text-[13px] sm:text-[14px] mb-6 flex-1 transition-colors duration-400" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>{r.desc}</p>
-                <button className="font-body text-[10px] font-semibold uppercase tracking-[2.5px] py-3.5 w-full transition-all hover:opacity-90" style={{ backgroundColor: 'var(--bg-dark)', color: '#fff', borderRadius: 9999 }}>Coming Soon</button>
+                <button className="font-body text-[10px] font-semibold uppercase tracking-[2.5px] py-3.5 w-full transition-all hover:opacity-90" style={{ backgroundColor: 'var(--bg-dark)', color: '#fff', borderRadius: 9999 }}>Pre Order</button>
               </div>
             ))}
           </div>

@@ -106,9 +106,12 @@ export default function Workshops() {
             <div className="reveal divider-gold mx-auto mt-5" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {[{ title: 'Interactive Learning', desc: 'No death by PowerPoint. Every session includes hands-on exercises, role-play, and real-world application.' }, { title: 'Industry Relevant', desc: 'Content tailored to your specific industry, market, and customer type.' }, { title: 'Actionable Frameworks', desc: 'Leave with practical tools, templates, and frameworks you can use the very next day.' }, { title: 'Follow-Up Support', desc: 'Post-session resources and optional coaching support to ensure implementation.' }, { title: 'Proven Methods', desc: 'Techniques refined over 18+ years of commercial leadership.' }, { title: 'Small Group Format', desc: 'Intimate group sizes ensure everyone gets personalised attention.' }].map((item) => (
+            {[{ title: 'Interactive Learning', desc: 'No death by PowerPoint. Every session includes hands-on exercises, role-play, and real-world application.' }, { title: 'Industry Relevant', desc: 'Content tailored to your specific industry, market, and customer type.' }, { title: 'Actionable Frameworks', desc: 'Leave with practical tools, templates, and frameworks you can use the very next day.' }, { title: 'Follow-Up Support', desc: 'Post-session resources and optional coaching support to ensure implementation.' }, { title: 'Proven Methods', desc: 'Techniques refined over two decades of commercial leadership.' }, { title: 'Small Group Format', desc: 'Intimate group sizes ensure everyone gets personalised attention.' }].map((item) => (
               <div key={item.title} className="reveal p-6 sm:p-8" style={{ backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 24 }}>
-                <h4 className="font-header text-[17px] sm:text-[18px] text-white mb-2">{item.title}</h4>
+                <div className="flex items-center gap-3 mb-3">
+                  <CheckCircle size={22} style={{ color: '#d9927a' }} className="shrink-0" />
+                  <h4 className="font-header text-[17px] sm:text-[18px] text-white m-0">{item.title}</h4>
+                </div>
                 <p className="font-body text-[12px] sm:text-[13px]" style={{ color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}>{item.desc}</p>
               </div>
             ))}

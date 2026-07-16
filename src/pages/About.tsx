@@ -14,7 +14,7 @@ const VALUES = [
 ];
 
 const DIFFERENTIATORS = [
-  '18+ years of commercial leadership experience',
+  '20 years of commercial leadership experience',
   'Practical, real-world frameworks — not theory',
   'Focus on long-term relationships over transactional selling',
   'Coaching that combines sales psychology with customer service excellence',
@@ -87,7 +87,7 @@ export default function About() {
                 <div className="reveal divider-gold mb-6" />
                 <div className="space-y-4">
                   <p className="reveal font-body text-[14px] transition-colors duration-400" style={{ color: 'var(--text-muted)', lineHeight: 1.8 }}>
-                    After almost 18 years in corporate sales and business development, I realised many talented people struggle with sales — not because they lack intelligence or passion, but because they lack confidence, structure and guidance.
+                    After two decades in corporate sales and business development, I realised many talented people struggle with sales — not because they lack intelligence or passion, but because they lack confidence, structure and guidance.
                   </p>
                   <p className="reveal font-body text-[14px] transition-colors duration-400" style={{ color: 'var(--text-muted)', lineHeight: 1.8 }}>
                     I created The Lioness Co to redefine sales as a relationship-building skill, helping people sell authentically while creating long-term commercial success.
@@ -160,8 +160,8 @@ export default function About() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {['Small Business Owners', 'Founders & Entrepreneurs', 'Professional Service Firms', 'Startups & Scale-ups', 'Sales Professionals', 'Business Development Teams', 'Women in Business', 'Corporate Teams'].map((client) => (
-              <div key={client} className="reveal p-4 sm:p-6 text-center bg-theme-card transition-colors duration-400" style={{ borderRadius: 20, border: '1px solid var(--border-card)' }}>
-                <p className="font-body text-[12px] sm:text-[14px] font-medium text-theme-heading transition-colors duration-400">{client}</p>
+              <div key={client} className="reveal p-5 sm:p-7 text-center bg-theme-card transition-colors duration-400 flex items-center justify-center min-h-[80px]" style={{ borderRadius: 20, border: '1px solid var(--border-card)' }}>
+                <p className="font-body text-[14px] sm:text-[16px] font-semibold text-theme-heading transition-colors duration-400">{client}</p>
               </div>
             ))}
           </div>

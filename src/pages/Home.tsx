@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, TrendingUp, Users, BookOpen, HeartHandshake, Award } from 'lucide-react';
+import { ArrowRight, TrendingUp, Users, BookOpen, HeartHandshake, Award, Star } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -11,19 +11,20 @@ const SERVICES = [
   { num: '02', icon: BookOpen, title: 'Workshops & Training', desc: 'Interactive sessions that equip your team with practical, real-world sales skills.', link: '/workshops' },
   { num: '03', icon: TrendingUp, title: 'Commercial Strategy', desc: 'Data-driven strategies and roadmaps to accelerate your revenue growth.', link: '/services' },
   { num: '04', icon: HeartHandshake, title: 'Business Development', desc: 'Embedded partner services to build pipeline and drive consistent growth.', link: '/services' },
-  { num: '05', icon: Award, title: 'Growth Resources', desc: 'Proven templates, frameworks, and tools you can implement immediately.', link: '/resources' },
+  { num: '05', icon: Star, title: 'Commercial Confidence', desc: 'Master communication, influence and relationship-building to become the commercial leader your business needs.', link: '/services' },
+  { num: '06', icon: Award, title: 'Growth Resources', desc: 'Proven templates, frameworks, and tools you can implement immediately.', link: '/resources' },
 ];
 
 const STATS = [
-  { value: '18+', label: 'Years Experience' },
-  { value: '500+', label: 'Clients Coached' },
-  { value: '$50M+', label: 'Revenue Generated' },
-  { value: '98%', label: 'Satisfaction Rate' },
+  { value: '20', label: 'Years Experience' },
+  { value: '50+', label: 'Clients Coached' },
+  { value: '50M+', label: 'Proven Sales' },
+  { value: '98%', label: 'Revenue Conversion Rate' },
 ];
 
 const TESTIMONIALS = [
   { quote: "Emma completely transformed how our team approaches sales. Her coaching gave us the confidence and structure we needed to double our revenue in 6 months.", name: 'Sarah Mitchell', title: 'Founder, Bloom Studio' },
-  { quote: "Working with The Lioness Co was a game-changer. Emma's practical frameworks and authentic approach helped me build a sales process that feels natural and gets real results.", name: 'Jessica Chen', title: 'CEO, Luxe Interiors' },
+  { quote: "Working with The Lioness Co was a game-changer. Emma's practical frameworks and authentic approach helped me build a sales process that feels natural and gets real results.", name: 'Jessica Williams', title: 'founder of First years, First aid' },
   { quote: "The VIP intensive was exactly what I needed. Emma helped me identify blind spots and create a clear roadmap for growth. Best investment I've made.", name: 'Amara Okafor', title: 'Director, Studio AO' },
 ];
 
@@ -94,19 +95,6 @@ export default function Home() {
 
       <MarqueeStrip />
 
-      {/* AS SEEN IN */}
-      <section className="py-8 sm:py-10 px-4 sm:px-5 lg:px-10 bg-theme-card transition-colors duration-400">
-        <div className="max-w-[1280px] mx-auto text-center">
-          <div ref={addRef}>
-            <p className="reveal font-body text-[10px] font-semibold uppercase tracking-[3px] mb-5 sm:mb-6" style={{ color: '#d9927a' }}>As Seen In</p>
-            <div className="reveal flex flex-wrap items-center justify-center gap-5 sm:gap-8 lg:gap-14">
-              {['VOGUE', 'Forbes', 'ELLE', 'Harpers Bazaar', 'marie claire'].map((name) => (
-                <span key={name} className="font-header text-[13px] sm:text-[15px] lg:text-[19px] tracking-[2px]" style={{ color: 'var(--text-heading)', opacity: 0.15 }}>{name}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* SERVICES */}
       <section className="section-p bg-theme transition-colors duration-400" ref={addRef}>
@@ -151,7 +139,7 @@ export default function Home() {
               <div>
                 <p className="reveal font-script text-[26px] sm:text-section-subtitle" style={{ color: '#d9927a' }}>Meet Emma</p>
                 <h2 className="reveal font-header mt-2 mb-5 sm:mb-6 text-theme-heading transition-colors duration-400" style={{ fontSize: 'clamp(22px, 4vw, 38px)', lineHeight: 1.2 }}>
-                  18+ Years of Commercial Leadership, Now Dedicated to Your Growth
+                  Two Decades of Commercial Leadership, Now Dedicated to Your Growth
                 </h2>
                 <div className="reveal divider-gold mb-6" />
                 <p className="reveal font-body text-[14px] mb-5 transition-colors duration-400" style={{ color: 'var(--text-muted)', lineHeight: 1.8 }}>
