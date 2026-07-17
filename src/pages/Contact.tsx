@@ -41,10 +41,19 @@ export default function Contact() {
     setErrorMessage('');
 
     try {
-      const response = await fetch('/api/contact', {
+      const payload = {
+        access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+        subject: `New Pre-Consultation Form from ${formData.name}`,
+        ...formData
+      };
+
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json();
@@ -54,7 +63,7 @@ export default function Contact() {
         setFormData({ name: '', email: '', business: '', website: '', role: '', about: '', success: '', goals: '', help: '', gain: '' });
       } else {
         setStatus('error');
-        setErrorMessage(data.error || 'Something went wrong.');
+        setErrorMessage(data.message || 'Something went wrong.');
       }
     } catch (err) {
       setStatus('error');
