@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Camera, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
+import { Instagram } from './icons/Instagram';
 import { useTheme } from '../context/ThemeContext';
 
 const FOOTER_COLS = [
@@ -66,7 +67,7 @@ export default function Footer() {
                 style={{ backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 9999, color: 'rgba(255,255,255,0.4)' }}
                 aria-label="Instagram"
               >
-                <Camera size={16} />
+                <Instagram size={16} />
               </a>
               <a
                 href="mailto:emma@thelionessco.com.au"

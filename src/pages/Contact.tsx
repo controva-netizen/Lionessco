@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Mail, Clock, Camera, ArrowRight, MapPin, Heart, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Mail, Clock, ArrowRight, MapPin, Heart, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Instagram } from '../components/icons/Instagram';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -105,7 +106,7 @@ export default function Contact() {
               <div className="space-y-6 mb-10">
                 {[
                   { icon: Mail, label: 'Email', value: 'emma@thelionessco.com.au', href: 'mailto:emma@thelionessco.com.au' },
-                  { icon: Camera, label: 'Instagram', value: '@thelionessco', href: 'https://instagram.com/thelionessco' },
+                  { icon: Instagram, label: 'Instagram', value: '@thelionessco', href: 'https://instagram.com/thelionessco' },
                   { icon: Clock, label: 'Response Time', value: 'Within 24 hours', href: null },
                   { icon: MapPin, label: 'Location', value: 'Australia-wide (Virtual & In-Person)', href: null },
                 ].map((item) => (
@@ -195,19 +196,19 @@ export default function Contact() {
                 </div>
                 <div>
                   <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>How do you define success?</label>
-                  <textarea name="success" value={formData.success} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="" />
+                  <textarea name="success" value={formData.success} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="e.g., Hitting a specific revenue target, building a self-sustaining team, or working fewer hours." />
                 </div>
                 <div>
                   <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>What are your goals?</label>
-                  <textarea name="goals" value={formData.goals} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="" />
+                  <textarea name="goals" value={formData.goals} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="e.g., Increase our close rates by 20%, launch a new service, or refine our pitch." />
                 </div>
                 <div>
                   <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>Where can I be of most help?</label>
-                  <textarea name="help" value={formData.help} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="" />
+                  <textarea name="help" value={formData.help} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="e.g., I struggle with handling objections, I need a clearer sales process, or I want my team aligned." />
                 </div>
                 <div>
                   <label className="font-body text-[11px] font-medium uppercase tracking-[1px] mb-2 block" style={{ color: 'var(--text-muted)' }}>What do you hope to gain from my expertise?</label>
-                  <textarea name="gain" value={formData.gain} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="" />
+                  <textarea name="gain" value={formData.gain} onChange={handleChange} disabled={status === 'loading'} rows={2} className="w-full font-body text-[14px] px-5 py-3.5 outline-none transition-all resize-none disabled:opacity-50" style={{ borderRadius: 20, border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-cream)', color: 'var(--text-primary)' }} placeholder="e.g., A repeatable sales framework, more confidence on discovery calls, or strategic accountability." />
                 </div>
                 <button type="submit" disabled={status === 'loading'} className="btn-solid btn-mobile-full mt-4 flex items-center justify-center gap-2">
                   {status === 'loading' ? <><Loader2 size={18} className="animate-spin" /> Sending...</> : 'Send Pre-Consultation Form'}
@@ -242,7 +243,7 @@ export default function Contact() {
                   <div className="w-10 h-10 flex items-center justify-center" style={{ backgroundColor: 'rgba(217,146,122,0.1)', borderRadius: 9999 }}>
                     <Heart size={16} style={{ color: '#d9927a' }} fill="#d9927a" />
                   </div>
-                  <span className="font-body text-[13px] font-medium" style={{ color: 'var(--text-heading)' }}>Emma Gronow, Founder</span>
+                  <span className="font-body text-[13px] font-medium" style={{ color: 'var(--text-heading)' }}>Emma Fay, Founder</span>
                 </div>
               </div>
             </div>

@@ -73,7 +73,7 @@ export default function Home() {
       {/* HERO */}
       <section className="relative min-h-[92vh] sm:min-h-screen flex items-center overflow-hidden" style={{ backgroundColor: '#d9927a' }}>
         <div className="absolute top-0 right-0 w-full lg:w-1/2 h-full">
-          <img src="/assets/hero-emma.jpg" alt="Emma Gronow" className="w-full h-full object-cover hero-img opacity-40 lg:opacity-100" style={{ filter: 'brightness(0.92)' }} />
+          <img src="/assets/hero-emma.jpg" alt="Emma Fay" className="w-full h-full object-cover hero-img opacity-40 lg:opacity-100" style={{ filter: 'brightness(0.92)' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(217,146,122,0.92) 0%, rgba(217,146,122,0.3) 35%, transparent 72%)' }} />
         </div>
 
@@ -133,7 +133,7 @@ export default function Home() {
         <div className="max-w-[1280px] mx-auto">
           <div className="flex flex-col lg:flex-row items-stretch">
             <div className="w-full lg:w-1/2 relative px-4 sm:px-5 lg:px-0">
-              <img src="/assets/emma-hero.jpg" alt="Emma Gronow" className="reveal w-full h-[320px] sm:h-[400px] lg:h-[650px] object-cover img-feminine" />
+              <img src="/assets/emma-hero.jpg" alt="Emma Fay" className="reveal w-full h-[320px] sm:h-[400px] lg:h-[650px] object-cover img-feminine" />
             </div>
             <div className="w-full lg:w-1/2 flex items-center px-4 sm:px-5 lg:px-16 py-10 sm:py-12 lg:py-20">
               <div>
