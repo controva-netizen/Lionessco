@@ -7,9 +7,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const PROGRAMS = [
-  { name: 'Clarity Session', price: '$497', period: 'one-time', desc: 'A focused 90-minute session to identify your biggest sales opportunities and create a clear action plan.', features: ['90-minute 1:1 coaching session', 'Sales opportunity audit', 'Personalised action plan', 'Email follow-up support'], featured: false, cta: 'Book Now' },
-  { name: 'Growth Partner', price: '$1,997', period: '/month', desc: 'Ongoing coaching support for business owners ready to transform their sales performance and build sustainable revenue.', features: ['Two 60-min coaching sessions/month', 'Unlimited email & messaging support', 'Custom sales framework development', 'Pipeline review & optimisation', 'Monthly progress tracking', 'Access to resource library'], featured: true, cta: 'Apply Now' },
-  { name: 'VIP Intensive', price: '$4,997', period: 'one-time', desc: 'A full-day immersive experience designed to overhaul your sales strategy, systems, and skills in one powerful session.', features: ['Full-day (6-hour) intensive session', 'Pre-intensive business audit', 'Complete sales strategy overhaul', 'Custom playbook & frameworks', '30 days of follow-up support', 'Priority access to future programs'], featured: false, cta: 'Apply Now' },
+  { name: '30 Min Session', price: '$105', period: 'one-time', desc: 'Ad hoc coaching - schedule when you want, pay as you go.', features: ['30-minute 1:1 coaching session', 'Sales opportunity audit', 'Personalised action plan', 'Email follow-up support'], featured: false, cta: 'Book Now' },
+  { name: '60 Min Session', price: '$196', period: 'one-time', desc: 'More intense Coaching + actions, follow ups and resource building', features: ['60-minute 1:1 coaching session', 'Unlimited email & messaging support', 'Custom sales framework development', 'Pipeline review & optimisation', 'Monthly progress tracking', 'Access to resource library'], featured: true, cta: 'Apply Now' },
+  { name: 'Lioness Accelerator', price: '$1,750', period: '3 months', desc: '10 x 1hr sessions over 3 months', features: ['10 x 1hr coaching sessions', 'Pre-intensive business audit', 'Complete sales strategy overhaul', 'Custom playbook & frameworks', '30 days of follow-up support', 'Priority access to future programs'], featured: false, cta: 'Apply Now' },
 ];
 
 const COACHING_AREAS = [

@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Users, CheckCircle, ArrowRight, Star } from 'lucide-react';
+import { Clock, Users, CheckCircle, ArrowRight, Star, Tag } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const WORKSHOPS = [
-  { title: 'Sales Confidence Intensive', duration: 'Half Day (4 hours)', audience: 'Individuals & Small Teams', desc: 'A focused session designed to transform your relationship with selling. We cover mindset, practical techniques, and a personalised action plan.', outcomes: ['Overcome fear of selling and rejection', 'Develop an authentic sales approach', 'Learn proven conversation frameworks', 'Create your personal sales action plan'] },
-  { title: 'Revenue Growth Accelerator', duration: 'Full Day (6 hours)', audience: 'Teams & Business Owners', desc: 'A comprehensive workshop that takes you through the entire sales process — from prospecting to closing.', outcomes: ['Build a repeatable sales process', 'Master lead qualification frameworks', 'Develop compelling value propositions', 'Create team accountability systems'] },
-  { title: 'Leadership & Team Selling', duration: '2 Days', audience: 'Sales Leaders & Management', desc: 'Designed for leaders who want to build high-performing sales teams.', outcomes: ['Learn to coach your team to sell better', 'Build effective pipeline management', 'Develop team motivation strategies', 'Create sustainable sales culture'] },
+  { title: '101', duration: '2 Hours', price: '$350 pp', audience: 'Individuals & Small Teams', desc: 'A focused session designed to transform your relationship with selling. We cover mindset, practical techniques, and a personalised action plan.', outcomes: ['Overcome fear of selling and rejection', 'Develop an authentic sales approach', 'Learn proven conversation frameworks', 'Create your personal sales action plan'] },
+  { title: '102', duration: '4 Hours', price: '$595 pp', audience: 'Teams & Business Owners', desc: 'A comprehensive workshop that takes you through the entire sales process — from prospecting to closing.', outcomes: ['Build a repeatable sales process', 'Master lead qualification frameworks', 'Develop compelling value propositions', 'Create team accountability systems'] },
+  { title: 'Intensive', duration: '2 Days', price: '$1,505 pp', audience: 'Sales Leaders & Management', desc: 'Designed for leaders who want to build high-performing sales teams.', outcomes: ['Learn to coach your team to sell better', 'Build effective pipeline management', 'Develop team motivation strategies', 'Create sustainable sales culture'] },
   { title: 'Custom Workshop', duration: 'Flexible', audience: 'Tailored to Your Needs', desc: 'Have specific challenges or goals? We design completely bespoke workshops tailored to your industry, team, and objectives.', outcomes: ['Fully customised content', 'Industry-specific case studies', 'Interactive exercises & role-play', 'Follow-up support included'] },
 ];
 
@@ -49,6 +49,7 @@ export default function Workshops() {
                 <h3 className="font-header text-[21px] sm:text-[24px] mb-4 text-theme-heading transition-colors duration-400">{w.title}</h3>
                 <div className="flex flex-wrap gap-3 sm:gap-4 mb-5">
                   <span className="font-body text-[11px] sm:text-[12px] flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}><Clock size={14} /> {w.duration}</span>
+                  {w.price && <span className="font-body text-[11px] sm:text-[12px] flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}><Tag size={14} /> {w.price}</span>}
                   <span className="font-body text-[11px] sm:text-[12px] flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}><Users size={14} /> {w.audience}</span>
                 </div>
                 <p className="font-body text-[13px] sm:text-[14px] mb-6 transition-colors duration-400" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>{w.desc}</p>

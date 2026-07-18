@@ -14,10 +14,9 @@ const FREE_RESOURCES = [
 ];
 
 const PAID_RESOURCES = [
-  { title: 'The Complete Sales Playbook', desc: 'A comprehensive sales playbook with scripts, frameworks, and strategies for every stage of the sales process.', price: '$97', type: 'Digital Guide' },
-  { title: 'Revenue Growth Masterclass', desc: 'A 6-module video course covering everything from mindset to closing.', price: '$297', type: 'Online Course' },
-  { title: 'Business Development Toolkit', desc: 'The complete toolkit for building and managing your sales pipeline.', price: '$147', type: 'Toolkit' },
-  { title: 'Proposal & Quote Template Pack', desc: 'Professional, conversion-optimised proposal and quote templates.', price: '$67', type: 'Template Pack' },
+  { title: 'Starter Pack', desc: 'Includes: Prospecting Framework, Discovery Call Framework, Email Library, Meeting Planner, Follow-Up Planner.', price: '$210', type: 'Resource Pack' },
+  { title: 'Growth Builder', desc: 'Includes: 30-60-90 Plan, QBR Template, Pipeline Builder, Territory Planner, Market Entry Planner.', price: '$418.60', type: 'Resource Pack' },
+  { title: 'Strategic Assets', desc: 'Includes: Sales Playbook, Growth Roadmap, Business Development Strategy, GTM Blueprint.', price: '$1,118.60', type: 'Resource Pack' },
 ];
 
 export default function Resources() {
