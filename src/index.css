@@ -333,3 +333,20 @@
 [data-theme='dark'].intro-pending nav {
   visibility: hidden;
 }
+
+/* "How would you like to email us?" box */
+.email-dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+}
+
+.email-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}

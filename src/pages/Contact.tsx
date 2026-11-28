@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { Mail, Clock, ArrowRight, MapPin, Heart, Check, Copy } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Mail, Clock, ArrowRight, MapPin, Heart } from 'lucide-react';
 import { Instagram } from '../components/icons/Instagram';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CONTACT_EMAIL, mailtoLink } from '../config/contact';
+import EmailLink from '../components/EmailLink';
+import CopyEmailButton from '../components/CopyEmailButton';
+import { CONTACT_EMAIL } from '../config/contact';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,6 +17,8 @@ const FAQS = [
   { q: 'Can workshops be delivered online?', a: 'Absolutely. While we love the energy of in-person workshops, our virtual sessions are equally engaging and effective. We use interactive tools to ensure participation and practical application.' },
   { q: 'What industries do you specialise in?', a: 'We work across a range of service-based industries including professional services, beauty and wellness, recruitment, finance, and e-commerce. Our frameworks are adaptable to any industry where relationship-based selling is key.' },
 ];
+
+const ENQUIRY_SUBJECT = 'Website Enquiry';
 
 const ENQUIRY_TEMPLATE = `Hi,
 
@@ -36,18 +40,6 @@ What do you hope to gain from my expertise?
 
 export default function Contact() {
   const sectionsRef = useRef<(HTMLElement | null)[]>([]);
-  const [copied, setCopied] = useState(false);
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard access can be blocked; the address stays visible to select by hand.
-    }
-  };
-
   useEffect(() => {
     const ctx = gsap.context(() => {
       sectionsRef.current.forEach((section) => {
@@ -82,7 +74,7 @@ export default function Contact() {
               <h2 className="reveal font-header text-[22px] sm:text-[26px] mb-6 sm:mb-8 text-theme-heading transition-colors duration-400">Contact Information</h2>
               <div className="space-y-6 mb-10">
                 {[
-                  { icon: Mail, label: 'Email', value: CONTACT_EMAIL, href: mailtoLink() },
+                  { icon: Mail, label: 'Email', value: CONTACT_EMAIL, href: null },
                   { icon: Instagram, label: 'Instagram', value: '@thelionessco', href: 'https://instagram.com/thelionessco' },
                   { icon: Clock, label: 'Response Time', value: 'Within 24 hours', href: null },
                   { icon: MapPin, label: 'Location', value: 'Australia-wide (Virtual & In-Person)', href: null },
@@ -93,7 +85,9 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="font-body text-[11px] font-medium uppercase tracking-[1.5px] mb-1" style={{ color: 'var(--text-muted)' }}>{item.label}</p>
-                      {item.href ? (
+                      {item.label === 'Email' ? (
+                        <EmailLink className="font-body text-[15px] break-all text-theme-heading transition-colors duration-400 hover:opacity-80">{item.value}</EmailLink>
+                      ) : item.href ? (
                         <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined} className="font-body text-[15px] text-theme-heading transition-colors duration-400 hover:opacity-80">{item.value}</a>
                       ) : (
                         <p className="font-body text-[15px] text-theme-heading transition-colors duration-400">{item.value}</p>
@@ -106,7 +100,7 @@ export default function Contact() {
               <div className="reveal p-6 sm:p-8 bg-theme-cream transition-colors duration-400" style={{ borderRadius: 24, border: '1px solid var(--border-card)' }}>
                 <h3 className="font-header text-[18px] sm:text-[20px] mb-3 text-theme-heading transition-colors duration-400">Book a Discovery Call</h3>
                 <p className="font-body text-[13px] sm:text-[14px] mb-5 transition-colors duration-400" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>The fastest way to get started. Book a complimentary 30-minute call to discuss your goals.</p>
-                <a href={mailtoLink('Discovery Call Booking')} className="font-body text-[10px] font-semibold uppercase tracking-[2px] inline-flex items-center gap-2 transition-all hover:gap-3" style={{ color: '#d9927a' }}>Book Now <ArrowRight size={12} /></a>
+                <EmailLink subject="Discovery Call Booking" className="font-body text-[10px] font-semibold uppercase tracking-[2px] inline-flex items-center gap-2 transition-all hover:gap-3" style={{ color: '#d9927a' }}>Book Now <ArrowRight size={12} /></EmailLink>
               </div>
 
               <div className="reveal mt-5 sm:mt-6 p-6 sm:p-8 transition-colors duration-400" style={{ borderRadius: 24, border: '1px solid var(--border-card)', backgroundColor: 'rgba(217,146,122,0.04)' }}>
@@ -128,17 +122,15 @@ export default function Contact() {
                 </div>
                 <h2 className="font-header text-[22px] sm:text-[28px] mb-4 text-theme-heading transition-colors duration-400">Send Us an Email</h2>
                 <p className="font-body text-[14px] mb-8 max-w-[420px] transition-colors duration-400" style={{ color: 'var(--text-muted)', lineHeight: 1.8 }}>
-                  Click below to open your email app. We have added a few short questions to help you get started.
+                  Click below to start your email. We have added a few short questions to help you get started.
                 </p>
-                <a href={mailtoLink('Website Enquiry', ENQUIRY_TEMPLATE)} className="btn-solid btn-mobile-full inline-flex items-center justify-center gap-2">
+                <EmailLink subject={ENQUIRY_SUBJECT} body={ENQUIRY_TEMPLATE} className="btn-solid btn-mobile-full inline-flex items-center justify-center gap-2">
                   <Mail size={15} /> Contact Us by Email
-                </a>
-                <p className="font-body text-[12px] mt-8 mb-2" style={{ color: 'var(--text-muted)' }}>Email app didn&apos;t open? Write to us at</p>
+                </EmailLink>
+                <p className="font-body text-[12px] mt-8 mb-1" style={{ color: 'var(--text-muted)' }}>Or copy our address</p>
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <span className="font-body text-[15px] text-theme-heading break-all transition-colors duration-400">{CONTACT_EMAIL}</span>
-                  <button type="button" onClick={copyEmail} className="font-body text-[10px] font-semibold uppercase tracking-[2px] inline-flex items-center gap-1.5 hover:opacity-80" style={{ color: '#d9927a' }}>
-                    {copied ? <><Check size={13} /> Copied</> : <><Copy size={13} /> Copy</>}
-                  </button>
+                  <CopyEmailButton />
                 </div>
               </div>
             </div>

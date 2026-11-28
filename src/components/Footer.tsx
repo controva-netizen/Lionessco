@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Mail } from 'lucide-react';
 import { Instagram } from './icons/Instagram';
 import { useTheme } from '../context/ThemeContext';
-import { mailtoLink } from '../config/contact';
+import EmailLink from './EmailLink';
 
 const FOOTER_COLS = [
   {
@@ -71,14 +71,13 @@ export default function Footer() {
               >
                 <Instagram size={16} />
               </a>
-              <a
-                href={mailtoLink()}
+              <EmailLink
                 className="w-10 h-10 flex items-center justify-center transition-all hover:scale-110"
                 style={{ backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 9999, color: 'rgba(255,255,255,0.4)' }}
                 aria-label="Email"
               >
                 <Mail size={16} />
-              </a>
+              </EmailLink>
             </div>
           </div>
 
