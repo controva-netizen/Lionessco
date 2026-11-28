@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Mail } from 'lucide-react';
 import { Instagram } from './icons/Instagram';
 import { useTheme } from '../context/ThemeContext';
+import { mailtoLink } from '../config/contact';
 
 const FOOTER_COLS = [
   {
@@ -50,6 +51,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-8 mb-10 sm:mb-14">
           <div className="sm:col-span-2 lg:col-span-2">
             <img
+              loading="lazy"
               src="/logo.png"
               alt="The Lioness Co"
               style={{ height: '56px', width: 'auto', objectFit: 'contain', marginBottom: '20px' }}
@@ -70,7 +72,7 @@ export default function Footer() {
                 <Instagram size={16} />
               </a>
               <a
-                href="mailto:emma@thelionessco.com.au"
+                href={mailtoLink()}
                 className="w-10 h-10 flex items-center justify-center transition-all hover:scale-110"
                 style={{ backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 9999, color: 'rgba(255,255,255,0.4)' }}
                 aria-label="Email"

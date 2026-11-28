@@ -78,7 +78,7 @@ export default function About() {
         <div className="max-w-[1280px] mx-auto">
           <div className="flex flex-col lg:flex-row items-stretch">
             <div className="w-full lg:w-2/5 px-4 sm:px-5 lg:px-0">
-              <img src="/assets/emma-hero.jpg" alt="Emma Fay" className="reveal w-full h-[320px] sm:h-[400px] lg:h-full object-cover img-feminine" />
+              <img loading="lazy" src="/assets/emma-hero.jpg" alt="Emma Fay" className="reveal w-full h-[320px] sm:h-[400px] lg:h-full object-cover img-feminine" />
             </div>
             <div className="w-full lg:w-3/5 flex items-center px-4 sm:px-5 lg:px-16 py-10 sm:py-12 lg:py-20">
               <div>

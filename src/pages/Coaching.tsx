@@ -94,7 +94,7 @@ export default function Coaching() {
         <div className="max-w-[1280px] mx-auto">
           <div className="flex flex-col lg:flex-row items-stretch">
             <div className="w-full lg:w-2/5 relative px-4 sm:px-5 lg:px-0">
-              <img src="/assets/emma-coaching.jpg" alt="1:1 Coaching session" className="reveal w-full h-[280px] sm:h-[350px] lg:h-[500px] object-cover img-feminine" />
+              <img loading="lazy" src="/assets/emma-coaching.jpg" alt="1:1 Coaching session" className="reveal w-full h-[280px] sm:h-[350px] lg:h-[500px] object-cover img-feminine" />
             </div>
             <div className="w-full lg:w-3/5 flex items-center px-4 sm:px-5 lg:px-16 py-10 sm:py-12 lg:py-20">
               <div>

@@ -314,3 +314,22 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Hidden only until the animations are set up (see index.html). */
+.intro-pending .hero-title,
+.intro-pending .hero-script,
+.intro-pending .hero-desc,
+.intro-pending .hero-btns,
+.intro-pending .hero-img,
+.intro-pending .reveal {
+  visibility: hidden;
+}
+
+/* Apply the saved theme instantly on first load, without a light-to-dark fade. */
+.intro-pending *{
+  transition: none !important;
+}
+
+[data-theme='dark'].intro-pending nav {
+  visibility: hidden;
+}

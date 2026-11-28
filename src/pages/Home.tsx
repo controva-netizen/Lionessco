@@ -80,8 +80,10 @@ export default function Home() {
         <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-5 lg:px-10 pt-28 sm:pt-32 pb-16 sm:pb-20 w-full">
           <div className="max-w-[580px]">
             <p className="font-body text-[10px] font-semibold uppercase tracking-[3px] sm:tracking-[4px] mb-4 sm:mb-6 hero-title" style={{ color: 'rgba(255,255,255,0.85)' }}>Revenue Growth Specialists</p>
-            <h1 className="font-header text-white mb-2 hero-title text-hero-main">Build</h1>
-            <h1 className="font-script text-white mb-6 hero-script text-hero-script">Commercial Confidence</h1>
+            <h1 className="text-white mb-6">
+              <span className="block font-header font-normal mb-2 hero-title text-hero-main">Build</span>{' '}
+              <span className="block font-script font-normal hero-script text-hero-script">Commercial Confidence</span>
+            </h1>
             <p className="font-body text-[15px] sm:text-[16px] lg:text-[17px] mb-8 sm:mb-10 max-w-[460px] hero-desc" style={{ color: 'rgba(255,255,255,0.9)', lineHeight: 1.7 }}>
               Boutique coaching and consulting for founders and businesses ready to generate sustainable revenue through authentic relationship-building.
             </p>
@@ -133,7 +135,7 @@ export default function Home() {
         <div className="max-w-[1280px] mx-auto">
           <div className="flex flex-col lg:flex-row items-stretch">
             <div className="w-full lg:w-1/2 relative px-4 sm:px-5 lg:px-0">
-              <img src="/assets/emma-hero.jpg" alt="Emma Fay" className="reveal w-full h-[320px] sm:h-[400px] lg:h-[650px] object-cover img-feminine" />
+              <img loading="lazy" src="/assets/emma-hero.jpg" alt="Emma Fay" className="reveal w-full h-[320px] sm:h-[400px] lg:h-[650px] object-cover img-feminine" />
             </div>
             <div className="w-full lg:w-1/2 flex items-center px-4 sm:px-5 lg:px-16 py-10 sm:py-12 lg:py-20">
               <div>

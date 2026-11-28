@@ -13,16 +13,18 @@ const ThemeContext = createContext<ThemeContextType>({
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme') as Theme;
-      if (saved) return saved;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return 'light';
-  });
+  // Starts as 'light' to match the pre-rendered HTML, then switches to the visitor's choice.
+  const [theme, setTheme] = useState<Theme>('light');
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    const saved = localStorage.getItem('theme') as Theme | null;
+    setTheme(saved ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
     localStorage.setItem('theme', theme);
     document.documentElement.setAttribute('data-theme', theme);
     if (theme === 'dark') {
@@ -30,7 +32,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } else {
       document.body.style.backgroundColor = '#faf6f3';
     }
-  }, [theme]);
+  }, [theme, ready]);
 
   const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
 
